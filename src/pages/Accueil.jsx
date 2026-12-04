@@ -16,6 +16,12 @@ export default function Accueil() {
 
 
  const [commentaires, setCommentaires] = useState(commentairesDeTest);
+ const onAjouterCommentaire = (commentaire) => {
+  setCommentaires((anciensCommentaires) => [
+    ...anciensCommentaires,
+    commentaire
+  ]);
+};
 
 const articlesFiltres = articlesDeTest.filter((article) =>
     article.title.toLowerCase().includes(valeurRecherche.toLowerCase())
@@ -57,7 +63,10 @@ const articlesFiltres = articlesDeTest.filter((article) =>
       <ul>
         {commentaires.map((commentaire, index) => (
           <li key={index}>
-            <p><strong>{commentaire.nom}</strong> : {commentaire.message}</p>
+            <p>
+  <strong>{commentaire.nom || commentaire.name}</strong> :
+  {commentaire.message || commentaire.body}
+</p>
           </li>
         ))}
       </ul>
