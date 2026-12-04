@@ -57,7 +57,7 @@ const articlesFiltres = articlesDeTest.filter((article) =>
       <ul>
         {commentaires.map((commentaire, index) => (
           <li key={index}>
-            <p><strong>{commentaire.name}</strong> : {commentaire.body}</p>
+            <p><strong>{commentaire.nom}</strong> : {commentaire.message}</p>
           </li>
         ))}
       </ul>
